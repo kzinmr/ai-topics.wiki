@@ -1,15 +1,34 @@
-reading guides
+## Reading guides
 
-- [wiki/queries/modernization-reading-guide.md](https://github.com/kzinmr/ai-topics/tree/main/wiki/queries/modernization-reading-guide.md)
-- [wiki/queries/modernization-outer-loop-reading.md](https://github.com/kzinmr/ai-topics/tree/main/wiki/queries/modernization-outer-loop-reading.md)
-- [wiki/queries/modernization-inner-loop-reading.md](https://github.com/kzinmr/ai-topics/tree/main/wiki/queries/modernization-inner-loop-reading.md)
-- [wiki/queries/modernization-java-logging.md](https://github.com/kzinmr/ai-topics/tree/main/wiki/queries/modernization-java-logging.md)
+| Document | Use |
+|---|---|
+| [Reading-guide overview](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-reading-guide.md) | Choose the delivery loop and subject from the original selection criteria |
+| [Account-free concept study guide](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-independent-study-guide.md) | Start the priority-14 learning route with repository explanations, examples and comprehension questions |
+| [Inner-loop reading guide](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-inner-loop-reading.md) | Select project-execution reading from 42 resources in seven sections |
+| [Outer-loop reading guide](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-outer-loop-reading.md) | Select reusable-method reading from 20 resources in six sections |
+| [Java logging guide](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-java-logging.md) | Connect operational requirements, implementation and logging acceptance |
 
-cases:
-- [wiki/queries/codex-enterprise-modernization-cases.md](https://github.com/kzinmr/ai-topics/tree/main/wiki/queries/codex-enterprise-modernization-cases.md)
-- [wiki/concepts/enterprise-legacy-modernization.md](https://github.com/kzinmr/ai-topics/tree/main/wiki/concepts/enterprise-legacy-modernization.md)
-- [wiki/concepts/legacy-behavioral-parity.md](https://github.com/kzinmr/ai-topics/tree/main/wiki/concepts/legacy-behavioral-parity.md)
-- [wiki/concepts/modernization-traceability.md](https://github.com/kzinmr/ai-topics/tree/main/wiki/concepts/modernization-traceability.md)
+## Cases
+
+| Document | Use |
+|---|---|
+| [Published enterprise modernization cases](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/codex-enterprise-modernization-cases.md) | Inspect primary evidence, attribution and limits of reported outcomes |
+| [Fictional fee-batch exercise](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-batch-example.md) | Work through both loops using an original teaching case; no production outcome is claimed |
+| [Enterprise modernization practice](https://github.com/kzinmr/ai-topics/blob/main/wiki/concepts/enterprise-legacy-modernization.md) | Connect discovery, change, independent verification and production acceptance |
+| [Concept map](https://github.com/kzinmr/ai-topics/blob/main/wiki/concepts/legacy-modernization-moc.md) | Find the related foundations and the account-free learning entrance |
+| [Behavioral parity](https://github.com/kzinmr/ai-topics/blob/main/wiki/concepts/legacy-behavioral-parity.md) | Compare outputs, state and effects against approved obligations |
+| [Modernization traceability](https://github.com/kzinmr/ai-topics/blob/main/wiki/concepts/modernization-traceability.md) | Follow observations, decisions, specifications, checks and release evidence |
+| [Account-free reading review](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-independent-reading-review.md) | Inspect the 16-concept desk review, original example checks and remaining limits |
+
+## Reading evidence and sources
+
+| Document | Use |
+|---|---|
+| [Priority reading continuation](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-reading-continuation.md) | Check the deeper sections actually read across 14 unique works; not full-book completion |
+| [Inner-loop first-pass notes](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-inner-loop-study-notes.md) | Inspect the preserved initial scope and link to subsequent reading |
+| [Outer-loop first-pass notes](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-outer-loop-study-notes.md) | Inspect the preserved initial scope, proposed applications and continuation |
+| [Inner-loop source register](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-inner-loop-sources.md) | Find 42 availability findings, licensed originals/PDFs and unresolved full-text gaps |
+| [Outer-loop source register](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-outer-loop-sources.md) | Find 20 availability findings and licensed documentation/report supplements |
 
 ## Research comment: important inner-loop full-text gaps (2026-10-14)
 
@@ -88,3 +107,10 @@ The desk review uses six local criteria: definition, applicability/assumptions, 
 The [inner](https://github.com/kzinmr/ai-topics/blob/87d793b0e43e7df75172775fefcc33be8cc00a26/wiki/queries/modernization-inner-loop-sources.md) and [outer](https://github.com/kzinmr/ai-topics/blob/87d793b0e43e7df75172775fefcc33be8cc00a26/wiki/queries/modernization-outer-loop-sources.md) full-text availability registers and the important-resource gap comments above remain applicable. Subscription reading does not make commercial full text public. Licensed originals/PDFs remain archived, and this continuation adds original explanations without copying commercial chapters. Guide selections, editions, tables and priority order are preserved; both first-pass notes are explicitly identified as historical snapshots with a continuation link.
 
 Published on [codex/modernization-outer-loop-sources](https://github.com/kzinmr/ai-topics/tree/codex/modernization-outer-loop-sources), content commit `87d793b0e43e7df75172775fefcc33be8cc00a26`. Metadata/tags/links/lengths/index checks passed. The inherited oversized active log was rotated by indexing its complete already-published immutable snapshot in the annual archive, preserving history without introducing historical non-English text into an English file; repository hooks were not bypassed.
+
+
+## Integration and navigation update (2026-10-14)
+
+Both research branches are merged into main: [inner-loop PR #4](https://github.com/kzinmr/ai-topics/pull/4), merge `8c7e55d84fa8c3c5db2412fa36b035bf8ab4d85e`; and [outer-loop PR #5](https://github.com/kzinmr/ai-topics/pull/5), merge `4ed1d38fa90192a5ad6561698dde28d20267701d`. The outer-loop log conflict was resolved by preserving the active-log prefix and indexing the complete incoming main history through its fixed published snapshot. Metadata, canonical tags, links, index counts, guide order, source identities, original teaching examples and repository hooks passed.
+
+The Reading guides and Cases tables now link to merged main documents, including the account-free learning route, fictional exercise, concept map and review. Reading evidence and sources links expose the continuation, first-pass snapshots and both availability registers. All 17 navigation targets were confirmed on main; the previous eight destinations and all earlier research/gap comments are retained. Historical branch/commit links below those tables remain evidence for their dated reports.
