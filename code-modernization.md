@@ -7,6 +7,8 @@
 | [Inner-loop reading guide](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-inner-loop-reading.md) | Select project-execution reading from 42 resources in seven sections |
 | [Outer-loop reading guide](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-outer-loop-reading.md) | Select reusable-method reading from 20 resources in six sections |
 | [Java logging guide](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-java-logging.md) | Connect operational requirements, implementation and logging acceptance |
+| [V字モデルの両肩への対応戦略](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-v-model-strategy.md) | 要件定義・設計・検証の負荷増を診断し、7つの対策と投資判断を整理する。本文は英語、日本語の要点は本ページ末尾に掲載 |
+| [導入と評価の実践ガイド](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-v-model-pilot.md) | 判断責任、自律実行の条件、受入根拠、測定指標、90日間の評価計画を具体化する。本文は英語 |
 
 ## Cases
 
@@ -114,3 +116,67 @@ Published on [codex/modernization-outer-loop-sources](https://github.com/kzinmr/
 Both research branches are merged into main: [inner-loop PR #4](https://github.com/kzinmr/ai-topics/pull/4), merge `8c7e55d84fa8c3c5db2412fa36b035bf8ab4d85e`; and [outer-loop PR #5](https://github.com/kzinmr/ai-topics/pull/5), merge `4ed1d38fa90192a5ad6561698dde28d20267701d`. The outer-loop log conflict was resolved by preserving the active-log prefix and indexing the complete incoming main history through its fixed published snapshot. Metadata, canonical tags, links, index counts, guide order, source identities, original teaching examples and repository hooks passed.
 
 The Reading guides and Cases tables now link to merged main documents, including the account-free learning route, fictional exercise, concept map and review. Reading evidence and sources links expose the continuation, first-pass snapshots and both availability registers. All 17 navigation targets were confirmed on main; the previous eight destinations and all earlier research/gap comments are retained. Historical branch/commit links below those tables remain evidence for their dated reports.
+
+## AIモダナイゼーションでV字モデルの両肩の負荷に対処する
+
+2026年10月15日追記。[戦略レポート](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-v-model-strategy.md)と[実践ガイド](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-v-model-pilot.md)は、[PR #6](https://github.com/kzinmr/ai-topics/pull/6)でmainに統合済みです。以下はその日本語ガイドです。
+
+**提案の中心は、業務判断と受入根拠を再利用できる資産にし、検証能力に合わせて着手量を制御することです。** CodexのようなAgentが実装を速くしても、何を残すか、何を変えるか、何をもって正しいと認めるかが曖昧なままでは、要件定義・設計・テストに負荷が集中します。実装で生まれた余力を、重要な未知事項の解消、繰り返す判断の削減、検証の再現性に振り向けます。
+
+### まず負荷増の原因を分ける
+
+両肩の工数の「割合」が増えたことと、絶対工数が増えたことは別です。例えば、要件・設計30時間、実装40時間、検証30時間が、実装だけ10時間になれば、総工数は100時間から70時間に減ります。一方、両肩が各45時間へ増えれば総工数は100時間のままです。この数値は考え方を説明する仮定例です。
+
+| 観測される負荷 | 見分け方と対応 |
+|---|---|
+| 潜在的な業務要件の顕在化 | 締め処理、例外、データ所有権などの未記載ルールが判明したら、維持・変更・廃止を責任者が判断する |
+| 作業の前倒しや品質向上 | 初期の確認が増えて後工程の手戻りが減ったなら、全工程の工数と品質で評価する |
+| 再利用のための初期投資 | 旧環境、比較用データ、検証器の構築費を継続運用費から分け、次の案件で回収できるかを見る |
+| 生成量の増加による待ち行列 | 大きな差分、レビュー滞留、並行案件の増加には、変更単位の縮小と着手数の制限で対応する |
+| AIが持ち込む手戻り | 根拠のない要件や壊れやすいテストには、出典確認、独立した期待値、決定的な変換処理を使う |
+| スコープの拡大 | 単純な更新が全面再設計に変わっていないかを確認し、追加価値と追加工数を別に扱う |
+
+「両肩は必ず重くなる」という一般則にはしません。レポートでは、レビューの速度改善も示すDORAの知見や、結果の適用範囲・測定上の制約を明示するMETRの研究を併せて扱っています。個別工程の高速化が全体の改善につながるかは、同じ対象範囲と品質基準で確かめます。
+
+### 有効な7つの戦略
+
+| 戦略 | 実務で行うこと | 減らしたい負荷 |
+|---|---|---|
+| 1 目的を満たす最小の変更を選ぶ | 廃止、現状改善、基盤更新、部分置換を比較し、検証可能な業務フロー単位で進める。マイクロサービス化を前提にしない | 不要な設計変更と検証対象の組合せ |
+| 2 調査を再利用可能な判断へ変える | Agentがコード・実行結果・運用資料から出典つきの観測を集め、SME（業務・システムの専門家）は具体的な矛盾や選択肢を判断する。適用条件と更新責任を台帳に残す | 同じ質問、同じ調査、古い判断の誤適用 |
+| 3 承認済みの具体例で両肩をつなぐ | 業務担当、開発担当、検証担当が期待する結果・境界・禁止する副作用を合意し、その具体例から受入検証を実行する | 要件から設計、テストへの繰り返す翻訳と解釈のずれ |
+| 4 生成量を増やす前に受入能力を整える | 出力だけでなく状態・副作用・非機能要件・旧基盤の廃止を確認する。既知の誤りを注入して検証器自体も点検する | 不十分なテスト、誤った合格、障害原因の切り分け |
+| 5 自律実行を条件で分ける | 影響、仕様の不確実性、正解の根拠、可逆性から実行範囲を決める。反復する構造変更は検証済みレシピへ寄せる | 毎回の自由生成と一律の承認作業 |
+| 6 判断と受入の処理能力に合わせて着手する | SMEやレビュー担当の時間を確保し、確認待ちが上限に達したら新規生成より既存案件の解消を優先する | 滞留、文脈切替、薄いレビュー |
+| 7 再利用資産の保守まで予算化する | ルール、具体例、比較器、環境、変換レシピ、回復手順を版管理し、2件目の業務フローで転用可能性を確かめる | 案件ごとの再構築と、使われない共通基盤の維持 |
+
+旧システムが実際に行っていることと、移行後も行うべきことは分けて記録します。同じAgentがコードと期待値を同じ誤解から生成すると、テストが通っても誤りを見逃します。別Agentの賛同だけに頼らず、業務側が承認した具体例、出典のあるルール、独立した観測を受入根拠にします。
+
+V字モデルでは、要件・設計の各段階と、それに対応する検証・妥当性確認の関係を保ちます。その関係を小さな業務フローごとに短く回します。未確定な重要ルールは該当フローの受入を止める条件とし、影響を隔離できる調査や独立した作業は進められるようにします。
+
+### 既存の読書ガイドとのつなぎ方
+
+案件を進めるinner-loopと、進め方を改善・再利用するouter-loopを併用します。書籍を増やすより先に、現在の制約に対応する章と成果物を選びます。
+
+| 現在の制約 | 主に参照する書籍・知見 | 作業で残すもの |
+|---|---|---|
+| 業務ルールが曖昧、同じ質問が繰り返される | Specification by Example、Living Documentation、Working Effectively with Legacy Code | 観測と意図を区別した判断台帳、承認済み具体例、見直し条件 |
+| 設計変更が広がり、受入が難しい | Monolith to Microservices、Building Evolutionary Architectures、Continuous Delivery | 小さな変更境界、守る設計特性、状態移行と旧基盤の廃止条件 |
+| テストは増えるが確信が持てない | Effective Software Testing、Release It!、Building Secure and Reliable Systems | 独立した期待値、境界・副作用・回復の検証、検証器への故障注入 |
+| 案件ごとに変換・実行を作り直している | Automated Code Refactoring and Modernization with OpenRewrite、AI for Mass-Scale Code Refactoring and Analysis、Practical Process Automation | 適用条件つきの変換レシピ、再現環境、停止・再開・回復手順 |
+| Agentや手順の改善効果が分からない | AI Engineering、Evals for AI Engineers、DORAの測定指針 | 代表案件と失敗事例、回帰評価、受入済みフロー単位の費用と品質 |
+
+14冊と各戦略の詳しい対応は[戦略レポート](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-v-model-strategy.md)に、既存の選択章・節の読書範囲は[読書記録](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-reading-continuation.md)にあります。今回の提案はそれらを統合したもので、14冊の新たな全冊通読や、実案件での工数削減実績を示すものではありません。
+
+### 最初の90日間で確かめること
+
+| 期間の目安 | 主な作業 | 次へ進む判断 |
+|---|---|---|
+| 1〜15日 | 目的、対象範囲、責任者、現状工数、重大リスク、旧環境の実行可能性を確認する | 実行可能な移行パイロットか、まず調査を成果物とするか |
+| 16〜30日 | 重要な具体例を合意し、比較環境と検証器を用意して誤りを検出できるか試す | 次の変更を任せるだけの意図と受入根拠があるか |
+| 31〜60日 | 小さな変更を反復し、差異の原因を分類する。状態移行、切替、回復を予行する | 対象フローが合意した業務・運用条件を満たすか |
+| 61〜90日 | 2件目の比較可能なフローで再利用し、工数、滞留、品質、維持費を評価する | 実証できた変更の種類を拡大するか、改善・縮小・中止するか |
+
+90日は学習と投資判断のための目安です。移行完了の約束にはせず、月末・年度末などの業務周期や必要な証拠に合わせて期間を調整します。
+
+成果は、**受入済み業務フロー当たりの総工数、着手から運用受入までの時間、再質問、初回受入率、流出不具合、再利用資産の維持費**で追います。失敗・中止した試行の工数も含め、初期構築費は分けて表示します。生成コード量やテスト件数の増加だけでは成功と判定しません。判断責任、実行条件、停止条件、測定方法の詳細は[実践ガイド](https://github.com/kzinmr/ai-topics/blob/main/wiki/queries/modernization-v-model-pilot.md)を参照してください。
